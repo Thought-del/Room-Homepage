@@ -1,0 +1,11 @@
+@use "../abstracts/variables" as *;
+
+@media (prefers-color-scheme: dark) {
+    $bg-body: #0a0a0a;
+    $bg-card: #111111;
+    $text-primary: #ffffff;
+    $text-secondary: #cccccc;
+    $border-color: #333333;
+
+    
+}
