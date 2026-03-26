@@ -1,11 +1,114 @@
+// themes/_dark.scss
 @use "../abstracts/variables" as *;
 
 @media (prefers-color-scheme: dark) {
-    $bg-body: #0a0a0a;
-    $bg-card: #111111;
-    $text-primary: #ffffff;
-    $text-secondary: #cccccc;
-    $border-color: #333333;
-
+    :root {
+        // Фоны
+        --bg-body: #0a0a0a;
+        --bg-card: #111111;
+        --bg-overlay: rgba(0, 0, 0, 0.8);
+        --bg-menu: #111111;
+        
+        // Текст
+        --text-primary: #ffffff;
+        --text-secondary: #cccccc;
+        --text-muted: #888888;
+        
+        // Акценты
+        --accent: $color-white;
+        
+        // Границы
+        --border-light: #2a2a2a;
+        
+        // Кнопки слайдера
+        --btn-slider-bg: #2a2a2a;
+        --btn-slider-hover: #3a3a3a;
+        
+        // SVG
+        --svg-stroke: #ffffff;
+        
+        // Изображения (затемнение)
+        --img-brightness: 0.8;
+        --img-contrast: 1.2;
+    }
     
+    body {
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+    }
+    
+    .slider {
+        .slide {
+            .slide-content {
+                background-color: var(--bg-card);
+                
+                h2, p {
+                    color: var(--text-primary);
+                }
+                
+                .shop-btn {
+                    color: var(--text-primary);
+                    
+                    svg path {
+                        stroke: var(--text-primary);
+                    }
+                }
+            }
+        }
+        
+        .slider-controls button {
+            background-color: var(--btn-slider-bg);
+            
+            &:hover {
+                background-color: var(--btn-slider-hover);
+            }
+            
+            svg path {
+                stroke: var(--svg-stroke);
+            }
+        }
+    }
+    
+    .mobile-menu {
+        background-color: var(--bg-menu);
+        
+        .mobile-list a {
+            color: var(--text-primary);
+            
+            &::after {
+                background-color: var(--text-primary);
+            }
+        }
+    }
+    
+    .desktop-nav {
+        .desktop-list a {
+            color: var(--text-secondary);
+            
+            &::after {
+                background-color: var(--text-primary);
+            }
+            
+            &:hover {
+                color: var(--text-primary);
+            }
+        }
+    }
+    
+    .about {
+        background-color: var(--bg-card);
+        
+        .about-content h2,
+        .about-content p {
+            color: var(--text-primary);
+        }
+    }
+    
+    picture img {
+        filter: brightness(var(--img-brightness)) contrast(var(--img-contrast));
+    }
+    
+    .overlay {
+        background-color: var(--bg-overlay);
+    }
 }
