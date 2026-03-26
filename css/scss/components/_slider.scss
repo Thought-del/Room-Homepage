@@ -1,7 +1,25 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
+.slider {
+    position: relative;
+    
+    .slides-wrapper {
+        overflow: hidden;
+    }
+
+    .slides {
+        display: flex;
+
+        @include smoothTransition(transform, 0.4s, ease-out);
+        @include deletedAnimation;
+    }
+}
+
 .slide {
+    flex: 0 0 100%;
+    min-height: 100%;
+
     .slide-content {
         padding: $space-7 clamp(2rem, -0.3112rem + 9.8613vw, 6rem);
 
@@ -19,7 +37,14 @@
 
             &:hover {
                 color: $color-text-grey;
-                transition: color 0.3s ease;
+
+                @include smoothTransition(color, 0.3s);
+                @include deletedAnimation;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $color-black;
+                outline-offset: 2px;
             }
         }
         

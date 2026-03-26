@@ -21,6 +21,16 @@
   justify-content: space-between;
 }
 
+@mixin smoothTransition($properties: all, $duration: 0.3s, $easing: ease) {
+  transition: $properties $duration $easing;
+  will-change: $properties;
+}
+
+@mixin deletedAnimation {
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
 
 @mixin desktopBreakpoint {
   @media (min-width: 64em) {

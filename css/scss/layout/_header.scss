@@ -15,6 +15,11 @@ header {
     .open-btn {
         position: absolute;
         left: $space-5;
+
+        &:focus-visible {
+            outline: 2px solid $color-black;
+            outline-offset: 2px;
+        }
     }
 
     .logo {
@@ -45,14 +50,14 @@ header {
             .desktop-list {
                 display: flex;
                 align-items: center;
-                gap: $space-4;
+                gap: $space-5;
 
                 @include font($font-size-lg, $color-white);
             }
 
             a {
                 position: relative;
-                padding: $space-4;
+                padding-bottom: $space-4;
 
                 &::after {
                     content: '';
@@ -63,11 +68,13 @@ header {
                     width: 0;
                     height: 2px;
                     background-color: $color-white;
-                    transition: width 0.5s ease;
+
+                    @include smoothTransition(width, 0.5s);
+                    @include deletedAnimation;
                 }
 
                 &:hover::after {
-                    width: 40%;
+                    width: 50%;
                 }
             }
         }
