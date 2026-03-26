@@ -1,0 +1,52 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.slide {
+    .slide-content {
+        padding: $space-7 clamp(2rem, -0.3112rem + 9.8613vw, 6rem);
+
+        h2 {
+            @include font(clamp(2.25rem, 1.6722rem + 2.4653vw, 3.25rem), $color-black, $font-weight-bold, 1);
+        }
+
+        p {
+            @include font(clamp(1rem, 0.9278rem + 0.3082vw, 1.125rem), $lineH: 1.3);
+        }
+
+        .shop-btn {
+            @include font(clamp(1.125rem, 1.0528rem + 0.3082vw, 1.25rem), $color-black, $font-weight-semibold);
+            letter-spacing: 12px;
+
+            &:hover {
+                color: $color-text-grey;
+                transition: color 0.3s ease;
+            }
+        }
+        
+        @include layoutFlexBase;
+    }
+
+    @include desktopBreakpoint {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        align-items: center;
+
+        picture {
+            height: 100%;
+
+            img {
+                height: 100%;
+                aspect-ratio: 16/9;
+            }
+        }
+
+        .slide-content {
+            height: 100%;
+            justify-content: center;
+        }
+    }
+}
+
+.slide[hidden] {
+    display: none;
+}

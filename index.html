@@ -19,7 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Preload -->
-  <link rel="preload" as="image" href="images/desktop-image-hero-1.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/desktop-image-hero-1.jpg" media="(min-width: 64em) fetchpriority="high">
+  <link rel="preload" as="image" href="images/mobile-image-hero-1.jpg" media="(max-width: 63.999em)">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Room — Modern Furniture Store">
@@ -61,7 +62,7 @@
   <header>
     <button type="button" class="open-btn" aria-expanded="false" aria-label="Open menu" data-open-menu>
       <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
-        <path d="M20 12v2H0v-2h20zm0-6v2H0V6h20zm0-6v2H0V0h20z" fill="currentColor"/>
+        <path d="M20 12v2H0v-2h20zm0-6v2H0V6h20zm0-6v2H0V0h20z" fill="white"/>
       </svg>
     </button>
 
@@ -169,16 +170,16 @@
         </div>
       </div>
 
-      <!-- Slider contols -->
+      <!-- Slider controls -->
       <div class="slider-controls">
         <button class="prev-btn" aria-label="Previous slide" data-slider-prev>
           <svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true">
-            <path d="M13 0L1 12l12 12" stroke="currentColor" fill="none"/>
+            <path d="M13 0L1 12l12 12" stroke="white" fill="none"/>
           </svg>
         </button>
         <button class="next-btn" aria-label="Next slide" data-slider-next>
           <svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true">
-            <path d="M1 0l12 12L1 24" stroke="currentColor" fill="none"/>
+            <path d="M1 0l12 12L1 24" stroke="white" fill="none"/>
           </svg>
         </button>
       </div>

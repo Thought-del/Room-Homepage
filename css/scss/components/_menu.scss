@@ -7,3 +7,59 @@ body.no-scroll {
     width: 100%;
     height: 100%;
 }
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $color-black;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: $color-white;
+    padding: $space-6 $space-5;
+    z-index: 3;
+    
+    @include layoutFlex;
+
+    .mobile-list {
+        display: flex;
+        align-items: center;
+        gap: $space-5;
+
+        @include font($font-size-md, $color-black, $font-weight-semibold);
+    }
+
+    a {
+        position: relative;
+        padding: $space-4;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: $color-black;
+            transition: width 0.5s ease;
+        }
+
+        &:hover::after {
+            width: 40%;
+        }
+    }
+}
+
+.mobile-menu[hidden] {
+    display: none;
+}

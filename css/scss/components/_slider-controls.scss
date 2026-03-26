@@ -1,0 +1,30 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+picture {
+    position: relative;
+}
+
+.slider-controls {
+    position: absolute;
+    bottom: calc(25% + 1px);
+    right: 0;
+    background-color: $color-black;
+    width: min(150px, 28%);
+    height: min(8%, 10%);
+    display: flex;
+
+    button {
+        width: 100%;
+
+        &:hover {
+            background: $color-text-dark-grey;
+            transition: background 0.2s ease;
+        }
+    }
+
+    @include desktopBreakpoint {
+        bottom: calc(29.5% + 1px);
+        right: calc(31% + 2px);
+    }
+}
